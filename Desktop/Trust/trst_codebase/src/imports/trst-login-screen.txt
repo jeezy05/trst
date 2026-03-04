@@ -1,0 +1,642 @@
+You are a senior UI/UX designer working in Figma Make.
+You are building three screens for "trst" — a cybersecurity 
+file authentication app. These screens handle returning user 
+authentication: login, session expiry, and account lockout.
+
+These screens are NOT onboarding. The user has been here before.
+The tone shifts accordingly — less guidance, more efficiency.
+A returning user knows what trst is. They just need back in.
+Every screen must feel like a secure door that recognises you —
+not a form to fill out.
+
+You will design:
+
+Screen S1 — Login (Returning User)
+Screen S2 — Session Expired Re-authentication
+Screen S3 — Account Locked + Recovery
+
+All screens are a pixel-perfect continuation of the 
+established trst design system. No new visual language
+unless explicitly specified.
+
+---
+
+DESIGN SYSTEM (non-negotiable, carry forward):
+- Background: #0A0F2C
+- Primary text: #F0F0F0
+- Accent: #00C2FF (electric cyan)
+- Error: #FF4444
+- Success: implied through cyan — no separate green
+- Typeface: Inter only. No exceptions.
+- Inputs: Bottom-border only. 1px #F0F0F0 at 25% default.
+  Cyan 1px on focus. No box. No fill. No shadow.
+- Buttons: Thin outlined rectangle. Cyan border + text.
+  2px border-radius max. Height 48px standard.
+- No cards. No modals. No containers. No floating panels.
+  All content lives directly on #0A0F2C.
+- Icons: Thin line, 1.5px stroke, 24px default.
+- Transitions: 300ms ease-out. Smart Animate throughout.
+- Negative space is structural. Preserve it always.
+- Error states: #FF4444 border on affected field.
+  Single error line below field. 11px. No icons.
+
+---
+
+SCREEN S1 — LOGIN (RETURNING USER)
+
+CORE PHILOSOPHY FOR THIS SCREEN:
+The returning user has one job — get back in.
+Do not re-explain the product. Do not re-onboard them.
+Give them a single input, a clear action, and get out of 
+the way. The screen should feel like a keypad 
+on a vault door — familiar, fast, trustworthy.
+
+TRANSITION IN:
+This is the app's cold open for returning users.
+The screen fades in from pure #0A0F2C over 400ms.
+No slide. No bounce. Just materialises — 
+like the app was always there, waiting.
+
+LAYOUT:
+Full screen. Centered content block. Max-width 400px.
+Content positioned at 42% from top — 
+slightly above center. Intentional.
+The empty space below is the vault floor.
+
+TOP BAR:
+Left: "trst" wordmark — 20px, weight 500, #F0F0F0.
+Right: "New here? Sign up" — 
+12px, weight 400, #F0F0F0 at 35% opacity.
+"Sign up" in cyan at 50% opacity. Tappable.
+Links to onboarding Screen 1.
+
+CONTENT BLOCK:
+
+HEADLINE:
+No step label here. No "STEP X OF Y."
+Returning users do not need orientation.
+
+40px, weight 300, line-height 1.2, left-aligned:
+"Welcome"
+"back."
+
+The period after "back" in #00C2FF.
+Holds for 600ms on screen entry before 
+the sub-elements fade in below.
+This micro-pause is intentional — 
+the app acknowledging the user before 
+asking anything of them.
+
+SUPPORTING LINE:
+Fades in 200ms after headline settles.
+14px, weight 400, #F0F0F0 at 55% opacity:
+"Enter your email or phone to continue."
+
+INPUT FIELD:
+Placed 44px below the supporting line.
+Bottom-border only. Full width of content block.
+Label above: "EMAIL OR PHONE" —
+10px, caps, tracked 0.15em, 35% opacity, 8px above input.
+
+Placeholder: "your email or phone"
+16px, #F0F0F0 at 25% opacity, Inter Regular.
+
+On focus:
+Label transitions to cyan at 100% opacity.
+Bottom border becomes 1px cyan.
+Placeholder fades to 0%.
+Cursor blinks in cyan.
+
+On fill with valid input:
+Label remains elevated in #F0F0F0 at 50%.
+Border returns to default 1px at 25%.
+
+CONTACT TYPE TOGGLE:
+12px below the input field.
+Left-aligned. Two text options:
+"Email"  ·  "Phone"
+Active: 13px, weight 500, #F0F0F0, 100%.
+Inactive: 13px, weight 400, 30% opacity.
+1px cyan underline slides between options — 
+no background, no pill, only the line.
+150ms ease-out on slide.
+
+CTA BUTTON:
+44px below the toggle.
+Full width. Height 48px. 2px border-radius.
+Text: "Send Code" — 14px, weight 500, tracked 0.05em.
+
+Disabled state (input empty or invalid):
+Cyan border at 15% opacity.
+Text at 15% opacity. Non-interactive.
+
+Active state (valid input detected):
+Full cyan border + text. Ready.
+
+Loading state (on tap):
+Text disappears.
+A thin cyan horizontal scan line animates 
+left to right inside the button over 600ms.
+On complete: transitions to OTP verification.
+
+WIRE: S1 button → OTP screen (existing Screen 2 from 
+onboarding) → after OTP success → Vault (Screen 6).
+Note to Figma Make: reuse the existing OTP screen 
+(Screen 2) for login OTP. Do not rebuild it.
+The only difference: after OTP success on login,
+the success button text reads "Back to Vault"
+instead of advancing to onboarding.
+
+BOTTOM AREA:
+Absolute bottom of screen. 28px margin.
+Centered. Two lines:
+
+Line 1 (13px, 25% opacity):
+"Having trouble? "
+Followed by: "Get help" in cyan at 45% opacity.
+Tappable — links to S3 (Account Locked / Recovery).
+
+Line 2 (11px, 20% opacity):
+"trst uses one-time codes. No passwords stored."
+This is a trust signal. Keep it quiet.
+It should be noticed, not read.
+
+---
+
+ERROR STATES FOR S1:
+
+UNREGISTERED CONTACT:
+If the entered email/phone has no trst account:
+Bottom border of input → #FF4444.
+Below input, 11px, #FF4444, fades in over 200ms:
+"No account found. Check the details or sign up."
+"sign up" in #FF4444, underlined, tappable → 
+links to onboarding Screen 1.
+CTA button remains visible but disabled.
+
+INVALID FORMAT:
+If email format is wrong or phone too short:
+Same red border treatment.
+"Enter a valid email or phone number."
+
+TOO MANY REQUESTS:
+If user has triggered OTP resend too many times:
+Input locks (opacity 40%, not interactive).
+CTA button disabled.
+A new message appears below input:
+"Too many attempts. Try again in 10:00"
+Countdown timer in cyan.
+Counts down. When hits 0:
+Input re-enables, CTA re-activates.
+Timer disappears.
+
+---
+
+SCREEN S2 — SESSION EXPIRED RE-AUTHENTICATION
+
+CORE PHILOSOPHY FOR THIS SCREEN:
+The user was in the middle of using trst.
+Their session timed out — for security, this is expected.
+This screen must not feel like a punishment.
+It must feel like the vault door briefly re-locked —
+standard protocol, not a crisis.
+Fast. Frictionless. Back inside in seconds.
+
+WHEN THIS SCREEN APPEARS:
+- User returns to app after extended inactivity
+- Session token has expired server-side
+- User attempts an action requiring active auth
+
+TRANSITION IN:
+Whatever screen the user was on (Vault, Seal View, etc.)
+does not hard-cut away.
+Instead: a semi-transparent overlay dims the current screen.
+The current screen drops to 15% opacity and 
+blurs slightly (3px blur, if supported).
+Over 300ms, the S2 content block rises from the 
+bottom of the screen — a bottom sheet behavior,
+but taller than standard: 60% of screen height.
+The effect: the user can still see they were in the Vault,
+behind frosted glass. Their context is preserved.
+They are not lost. They are just re-verifying.
+
+SHEET STYLE:
+Background: #0D1535 (1 shade lighter than base — 
+distinguishes the sheet from the dimmed background).
+Top edge: sharp. No border-radius.
+A thin 1px top border: #00C2FF at 20%.
+A 32px handle bar centered at the very top:
+40px wide, 3px tall, #F0F0F0 at 15% opacity.
+The sheet is NOT draggable/dismissable.
+Security context — it cannot be swiped away.
+
+CONTENT INSIDE SHEET:
+
+ICON:
+Centered at top of content, 32px below handle bar.
+The trst wax seal concentric circle motif.
+Outer: 40px diameter. Inner: 24px. Center dot: 4px cyan.
+All: 1px stroke, #F0F0F0 at 30% opacity.
+Except center dot: #00C2FF at 80% opacity.
+A single slow pulse animation — 
+the outer ring pulses scale 1.0 → 1.08 → 1.0
+over 3 seconds, looping. Breathing. Waiting.
+
+HEADLINE:
+20px below the icon.
+28px, weight 300, #F0F0F0, centered:
+"Session locked."
+
+SUPPORTING LINE:
+8px below headline.
+13px, weight 400, #F0F0F0 at 50%, centered:
+"Your vault secured after inactivity."
+"Enter your code to continue."
+Line-height 1.7.
+
+INPUT FIELD:
+32px below supporting line.
+Same bottom-border treatment.
+Full width of sheet content (minus 48px side padding).
+Label: "EMAIL OR PHONE"
+Pre-populated with the user's known contact —
+shown at 80% opacity, not editable.
+A small lock icon (12px, thin line) 
+right-aligned on the label row.
+This signals: we know who you are, 
+just verify it's still you.
+
+The input is READ-ONLY for the contact field.
+Below the pre-populated field, 
+a secondary line right-aligned:
+"Not you?" — 12px, cyan, 40% opacity. Tappable.
+On tap: full logout → S1 Login screen.
+
+CTA BUTTON:
+32px below input.
+Full width of sheet. Height 48px.
+Text: "Send Verification Code"
+14px, weight 500, tracked 0.05em. Cyan outlined.
+On tap: OTP sent → OTP entry sheet slides up 
+over this sheet (reuses Screen 2 OTP UI, 
+adapted to sheet format).
+On OTP success: 
+Both sheets slide down and dismiss over 300ms.
+Background content (Vault, etc.) 
+de-blurs and returns to full opacity.
+User is back where they left off.
+No dashboard reload. No position reset.
+
+BOTTOM OF SHEET:
+Centered. 20px above sheet bottom edge.
+11px, 20% opacity:
+"This is standard security. Your files are safe."
+A quiet reassurance. Not an apology.
+
+---
+
+SCREEN S3 — ACCOUNT LOCKED + RECOVERY
+
+CORE PHILOSOPHY FOR THIS SCREEN:
+Something has gone wrong. Multiple failed OTP attempts.
+The account is locked.
+This is NOT an error screen. It is a recovery screen.
+The difference: an error screen tells you what happened.
+A recovery screen shows you the way out.
+The design must be calm, not alarming.
+The user may be anxious. The screen should not be.
+
+WHEN THIS SCREEN APPEARS:
+Trigger 1: 3 consecutive failed OTP attempts (auto-redirect)
+Trigger 2: User taps "Get help" link on S1 Login screen
+Trigger 3: User receives account locked notification
+           and taps through
+
+TRANSITION IN:
+FROM TRIGGER 1 (auto-lock after failed OTPs):
+The OTP screen's boxes all flash red simultaneously
+(all 4 boxes, border → #FF4444, 200ms).
+Then the entire OTP screen shakes once —
+a single lateral 300ms ease-in-out shake, 
+travel 8px left and right.
+Then: OTP screen fades out upward.
+S3 fades in from below. 400ms ease-out.
+
+FROM TRIGGER 2 (manual "Get help" tap):
+S3 slides in from the right. Standard 300ms.
+
+FROM TRIGGER 3 (notification deep-link):
+Fades in from #0A0F2C. Cold open. 400ms.
+
+LAYOUT:
+Full screen. Centered content block. Max-width 400px.
+Content at 45% vertical center.
+
+TOP BAR:
+Left: "trst" wordmark.
+Right: nothing. This screen has no navigation escape 
+other than the recovery paths within it.
+
+CONTENT BLOCK:
+
+STATUS INDICATOR:
+Not an icon. Not a red X. 
+A single thin horizontal line.
+Full width of content block. 1px. #FF4444. 
+Opacity 60%.
+Draws itself left to right over 500ms on screen entry.
+Below it, immediately:
+A label — 10px, caps, tracked 0.2em, #FF4444 at 80%:
+"ACCOUNT LOCKED"
+
+This is the only red element on the entire screen.
+Everything else is calm default palette.
+The single red line is enough.
+It communicates status without screaming it.
+
+HEADLINE:
+24px below the status indicator.
+40px, weight 300, line-height 1.2:
+"Let's get you"
+"back in."
+
+The tone is deliberate. Active, not passive.
+Not "Your account has been locked."
+"Let's get you back in." — trst is helping.
+
+SUPPORTING LINE:
+12px below headline.
+14px, weight 400, #F0F0F0 at 55%, line-height 1.7:
+"Your account was locked after multiple"
+"unsuccessful attempts. This protects your vault."
+
+The second sentence is important.
+It reframes the lockout as a feature — 
+trst is protecting them, not punishing them.
+
+LOCKED DETAILS STRIP:
+32px below supporting line.
+A full-width row. No border. No card.
+Just a content strip with two pieces of information,
+separated by the familiar thin 1px rule at 8%.
+
+Row 1:
+Left: "LOCKED SINCE" — 10px, caps, 30% opacity.
+Right: Timestamp — "Today, 14:23" — 13px, #F0F0F0, 60%.
+
+Row 2 (below a 1px rule):
+Left: "ACCOUNT" — 10px, caps, 30% opacity.
+Right: Masked contact — "j••••@gmail.com" 
+or "+91 ••••••7832" — 13px, #F0F0F0, 70%.
+Masked for privacy but recognisable.
+
+---
+
+RECOVERY OPTIONS:
+Placed 40px below the locked details strip.
+A header row — left-aligned:
+"RECOVERY OPTIONS" — 10px, caps, tracked 0.2em, 35% opacity.
+Full-width 1px rule below at 8% opacity.
+
+THREE RECOVERY PATHS:
+Listed vertically below the header.
+Each path: full width, 72px tall.
+A thin 1px bottom border at 6% separates each.
+Layout: icon left + text block center-left + 
+arrow right (same as Screen 7A tile layout).
+
+PATH 1 — SEND A NEW CODE:
+Icon: thin line paper plane / send icon (24px).
+Title: "Send a new code" (15px, weight 500, #F0F0F0, 90%).
+Sub-label: "A fresh OTP to your email or phone."
+(12px, 40% opacity).
+Right: thin arrow → (30% opacity).
+
+This is the PRIMARY path. It is listed first.
+On tap:
+Brief confirmation animation —
+the arrow transitions to a small checkmark,
+cyan, draws itself in 300ms.
+Below the tile, a confirmation line fades in:
+"Code sent to [masked contact]." 
+12px, #00C2FF, 60% opacity.
+After 1200ms: transitions to OTP screen (Screen 2).
+The OTP screen in this context has one difference:
+A banner at top of OTP screen reads:
+"Account recovery · Enter your new code."
+10px, caps, #FF4444 at 60%. Left of step label area.
+
+PATH 2 — VERIFY WITH A DIFFERENT CONTACT:
+Icon: thin line phone/email swap icon (24px).
+Title: "Use a different contact" (15px, weight 500, 80%).
+Sub-label: "If you've changed your email or phone."
+(12px, 40% opacity).
+Right: thin arrow →.
+
+On tap:
+Path 2 expands downward (200ms, height animation).
+Tile grows to reveal an input field below 
+the sub-label:
+"NEW EMAIL OR PHONE" label + 
+bottom-border input, same standard treatment.
+Placeholder: "enter email or phone"
+A small "Send Code →" text button 
+right-aligned below the input — 
+12px, cyan, active only when input is valid.
+On "Send Code →" tap: OTP sent to new contact.
+User then verifies. After success: 
+new contact saved to account, 
+user lands in Vault.
+
+PATH 3 — CONTACT SUPPORT:
+Icon: thin line headset / chat bubble (24px).
+Title: "Contact trst support" (15px, weight 500, 60%).
+Sub-label: "For account verification by our team."
+(12px, 35% opacity).
+Right: thin external link icon (16px) instead of arrow →
+(signals this leaves the app).
+
+On tap: opens email client or in-app support form.
+[Out of scope for prototype — wire to placeholder.]
+
+This path is intentionally the most visually 
+muted of the three — it is the last resort, 
+not the first. The opacity hierarchy 
+(90% → 80% → 60%) quietly guides the user 
+to try the self-serve paths first.
+
+---
+
+AUTO-UNLOCK TIMER (Conditional — Timed Lockout):
+If the lockout is temporary (e.g. 15-minute cooldown)
+rather than permanent, show this element.
+Placed below the three recovery paths.
+Full-width. No border. Centered content.
+
+A thin horizontal progress bar:
+Width: full content block. Height: 2px.
+Background: #F0F0F0 at 8%.
+Fill: #00C2FF. Animates left to right 
+over the lockout duration.
+If 15-minute lockout and 8 minutes remain:
+Bar is ~47% filled.
+
+Below the bar:
+"Account auto-unlocks in 08:42" —
+13px, weight 400, #F0F0F0, 40% opacity.
+"08:42" counts down in real time.
+When timer hits 0:
+Bar completes — fills entirely with cyan 
+over 400ms, then fades out.
+All three recovery paths fade out.
+A new single block fades in:
+"Your account is unlocked." 
+18px, weight 300, centered.
+Below it, auto-transitions to S1 (Login) 
+after 1200ms.
+
+If lockout is permanent (manual admin lock 
+for org users, or serious security event):
+Timer block does not appear.
+Only the three recovery paths are shown.
+Path 1 is the primary resolution.
+
+---
+
+BOTTOM AREA:
+Absolute bottom. 28px margin. Centered.
+11px, 20% opacity:
+"trst locks accounts to protect your sealed files."
+Another quiet trust signal. Same treatment as S1.
+The product explaining its own security posture
+in a single line, at the bottom, never demanding attention.
+
+---
+
+SHARED INTERACTION RULES ACROSS S1, S2, S3:
+
+KEYBOARD BEHAVIOR (Mobile):
+On all screens where an input field is present:
+When the OS keyboard opens, the content block
+repositions upward so the active input field
+sits 24px above the keyboard top edge.
+The "trst" wordmark may scroll off screen — 
+that is acceptable. The input must always be visible.
+No content should ever be hidden behind the keyboard.
+
+HAPTIC FEEDBACK GUIDELINES 
+(annotate for developer handoff):
+S1 — Successful OTP send: light haptic tap.
+S2 — Sheet presents: medium haptic.
+S2 — Session restored: success haptic pattern.
+S3 — Screen entry (from lockout): 
+     single firm haptic on the red line draw.
+S3 — Recovery code sent: light haptic tap.
+S3 — Auto-unlock completes: success haptic pattern.
+
+BACK NAVIGATION RULES:
+S1: No back button. Cold open screen. 
+    Only exit is "Sign up" link or successful login.
+S2: No dismiss. Security screen cannot be swiped away.
+    Only exit is successful re-authentication.
+S3: No back button when arrived from auto-lock (Trigger 1).
+    Back arrow present when arrived from manual 
+    "Get help" link (Trigger 2).
+    This distinction must be built as a variant:
+    "S3 / Entry — Auto-locked" (no back)
+    "S3 / Entry — Manual help" (back arrow)
+
+---
+
+PROTOTYPE FLOW MAP:
+
+S1 (Login)
+    ├── Valid input + "Send Code"
+    │       → OTP Screen (reuse Screen 2)
+    │               → OTP success → Vault (Screen 6)
+    │
+    ├── "New here? Sign up" → Screen 1 (Onboarding)
+    │
+    ├── "Get help" → S3 (Account Locked / Recovery)
+    │
+    └── Unregistered input error → stays on S1
+
+S2 (Session Expired)
+    ├── Overlays current screen (Vault / Seal View / etc.)
+    ├── "Send Verification Code"
+    │       → OTP sheet slides up over S2
+    │               → OTP success → S2 + OTP dismiss
+    │                              → Background restored
+    └── "Not you?" → S1 (Login)
+
+S3 (Account Locked)
+    ├── Path 1: "Send a new code"
+    │       → OTP Screen (recovery banner variant)
+    │               → OTP success → Vault
+    │
+    ├── Path 2: "Use a different contact"
+    │       → Expands inline → new OTP flow
+    │               → OTP success → Vault
+    │
+    ├── Path 3: "Contact support"
+    │       → Placeholder frame
+    │
+    └── Auto-unlock timer → on complete → S1
+
+---
+
+OUTPUT REQUIREMENTS:
+
+Frames:
+- 390 × 844px (iPhone 14 Pro) — primary for all 3 screens
+- 1440px desktop variant for S1 only 
+  (login is also accessed via web browser)
+
+Component Variants Required:
+S1:
+  Input: Default / Focus / Filled / Error-Unregistered /
+         Error-InvalidFormat / Locked-Cooldown
+  Toggle: Email-Active / Phone-Active
+  Button: Disabled / Active / Loading
+  Screen: Standard / Cooldown-Active
+
+S2:
+  Sheet: Presenting / Active / OTP-Overlay / Dismissing
+  Input: Pre-filled (read-only)
+  Button: Default / Loading
+
+S3:
+  Entry variant: Auto-locked / Manual-help
+  Status bar: Locked (red line drawn)
+  Path 1: Default / Tapped / Code-Sent
+  Path 2: Default / Expanded / Input-Filled
+  Path 3: Default / Tapped
+  Timer: Active-Counting / Complete
+  Screen: Temporary-Lockout / Permanent-Lockout
+
+Smart Animate:
+  All transitions 300ms ease-out unless specified.
+  S2 sheet: 350ms ease-out, enters from bottom.
+  S3 red line draw: 500ms linear.
+  S3 auto-unlock bar: real-time duration fill.
+  S3 Path 2 expand: 200ms ease-out height animation.
+
+Prototype connections:
+  Fully wired and previewable:
+  S1 → OTP → Vault
+  S1 → S3
+  S2 overlays and restores (use Figma overlay interaction)
+  S3 Path 1 → OTP recovery variant → Vault
+  S3 timer → S1
+
+Layer naming convention:
+  [Screen] / [Component] / [State]
+  Example: Login / Input / Error-Unregistered
+  Example: SessionExpired / Sheet / OTP-Overlay
+  Example: AccountLocked / Path2 / Expanded
+
+Layer groups:
+  "Auth / S1 — Login"
+  "Auth / S2 — Session Expired"
+  "Auth / S3 — Account Locked"
+  "Auth / S3 — Recovery Paths"
